@@ -74,7 +74,7 @@ Plan: 158565 matched entries -> 157429 unique files (1136 overridden by later ar
   与单独读取的总长度一致；`DefaultEngine.ini` 的 SHA-256 为
   `54a41df6ea0a12bc982a4c45c69ef39f7b0b8e8655804482c3fe14ae18591d40`，与
   `hash-list` 输出一致。
-- `fd-unpak --key <32 个 0 字节> info Pak02.pak` 退出码 1，错误为
+- `fd-unpak --key <64 个 0 的十六进制串> info Pak02.pak` 退出码 1，错误为
   `wrong AES key or unsupported PAK layout`，没有崩溃或误写出文件。
 - `fd-unpak verify <全部Paks目录>` 的实际输出：
   `Verified 158565 files (51.98 GiB uncompressed) across 40 archive(s) in 8.0s: all decoded successfully.`
@@ -84,7 +84,7 @@ Plan: 158565 matched entries -> 157429 unique files (1136 overridden by later ar
 
 `cargo test --workspace --locked`：
 
-- `fd-unpak`：4 个单元测试 + 1 个真实 PAK v12 写入→读取→overlay→解包集成
+- `fd-unpak`：4 个单元测试 + 1 个 PAK v12 写入→读取→overlay→解包集成
   测试通过；
 - vendored `repak`：2 个单元测试、5 个 resurgence 测试、100 个读取/写入/
   rewrite 测试通过；其中新增的 `roundtrip_v12_none`、`roundtrip_v12_zlib`、
@@ -92,8 +92,8 @@ Plan: 158565 matched entries -> 157429 unique files (1136 overridden by later ar
 - 合计 112 个测试通过，0 失败。
 
 测试里的 `v12_directory_discovery_overlay_and_extract` 使用 `repak` 现场
-生成两个很小的 v12 包，验证自然排序、目录发现、后包覆盖前包、只读输出
-路径、非空目录保护和 basename glob；不包含任何游戏资源。
+生成两个很小的 v12 包，验证自然排序、目录发现、后包覆盖前包、输出目录
+与源包分离、非空目录保护和 basename glob；不包含任何游戏资源。
 
 ## 复现用 key
 
