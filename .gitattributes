@@ -1,0 +1,5 @@
+* text=auto
+*.pak binary
+*.png binary
+*.exe binary
+*.zip binary

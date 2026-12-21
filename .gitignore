@@ -1,0 +1,7 @@
+/target/
+/dist/
+/fd-unpak-out/
+*.pdb
+*.tmp
+.idea/
+.vscode/

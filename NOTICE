@@ -1,0 +1,17 @@
+fd-unpak
+========
+
+Copyright (c) 2026 fd-unpak contributors
+License: MIT (see LICENSE)
+
+This repository vendors and modifies the `repak` library:
+  https://github.com/trumank/repak
+  Copyright 2024 Truman Kilen, spuds
+  Upstream license: MIT OR Apache-2.0 (this repository elects MIT)
+
+The vendored copy is based on repak 0.2.3 and includes changes for reading
+Fallen Doll's PAK v12 archives, a read-only file metadata API, and removal of
+optional Oodle/Zstd/LZ4 codecs. See docs/FORMAT.md for the archive notes.
+
+The built-in AES key is a compatibility constant for the Fallen Doll /
+Paralogue 0.91 Rehost build. It is not an asset and no game files are included.

@@ -1,0 +1,47 @@
+[package]
+name = "fd-unpak"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+description = "Extract Fallen Doll 0.91 Unreal Engine PAK archives, including AES-encrypted v12 main paks"
+readme = "README.md"
+repository = "https://github.com/BD5456/fd-unpak"
+publish = false
+
+[dependencies]
+aes.workspace = true
+anyhow = "1.0.100"
+base64.workspace = true
+clap = { version = "4.5.53", features = ["derive"] }
+glob = "0.3.3"
+hex.workspace = true
+indicatif = "0.18.3"
+rayon = "1.11.0"
+repak = { path = "repak" }
+
+[dev-dependencies]
+tempfile = "3.23.0"
+
+[workspace]
+members = ["repak"]
+resolver = "2"
+
+[workspace.package]
+repository = "https://github.com/BD5456/fd-unpak"
+authors = ["Truman Kilen", "spuds", "fd-unpak contributors"]
+license = "MIT"
+version = "0.2.3"
+edition = "2021"
+keywords = ["unreal-engine", "pak", "unrealpak"]
+
+[workspace.dependencies]
+aes = "0.8.4"
+base64 = "0.22.1"
+strum = { version = "0.27", features = ["derive"] }
+sha1 = "0.10"
+hex = "0.4"
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
+strip = true
